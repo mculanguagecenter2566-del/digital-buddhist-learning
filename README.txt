@@ -1,0 +1,10 @@
+Digital Buddhist Learning & AI Workshop — v2
+
+1. ทดลองเปิด public/index.html ด้วยเบราว์เซอร์ของเครื่องตนเอง (เมนู บทเรียน สมุดฝึกและข้อสอบไม่ต้องใช้ API)
+2. สำหรับเว็บไซต์เต็มรูปแบบ ให้แตก ZIP แล้วนำไฟล์ทั้งหมดในโฟลเดอร์ Buddhist_Learning_v2 ไปไว้ใน repository GitHub แบบ private จากนั้นใน Netlify เลือก Import an existing project และเชื่อม repository นั้น การตั้งค่า netlify.toml ระบุ public เป็น publish directory และ netlify/functions เป็น functions directory ไม่ใช้การลากเฉพาะ public หากต้องการ AI
+3. ใน Netlify ตั้ง Environment variables สำหรับ Functions: OPENAI_API_KEY (คีย์ของผู้ดูแล), OPENAI_MODEL (ชื่อโมเดล Responses API ที่บัญชีรองรับ), WORKSHOP_ACCESS_CODE (รหัสสุ่มยาวที่แจกเฉพาะผู้เรียนที่ได้รับอนุญาต) แล้ว redeploy ห้ามใส่คีย์ในไฟล์หรือแชร์กับผู้เรียน ต้องให้ผู้ดูแลที่มีสิทธิ์ตามเงื่อนไขบริการเป็นผู้จัดการบัญชีและค่าใช้จ่าย ตั้งวงเงินและควบคุมการใช้งานก่อนเปิดจริง รหัสร่วมไม่ใช่ระบบบัญชีรายบุคคลหรือ rate limit จึงไม่ควรเปิด AI ให้สาธารณะโดยไม่มีการควบคุมเพิ่มเติม
+4. ใน Netlify เปิด Forms detection แล้ว redeploy ตรวจว่าฟอร์ม project ปรากฏในเมนู Forms ทดสอบส่งงานหนึ่งรายการและตรวจว่ามีรายการในแดชบอร์ดก่อนแจก URL แบบฟอร์มรับรหัสผู้เรียน ชื่อเรื่อง ลิงก์วิดีโอ และรายละเอียดประกอบ ไม่อัปโหลด MP4 ตรง ไม่เก็บชื่อจริงหรือข้อมูลที่ไม่จำเป็น จำกัดสิทธิ์ดูผลงานและกำหนดระยะเวลาลบข้อมูล
+5. ฟอนต์ใช้ Noto Sans Thai ที่ติดตั้งในเครื่องก่อน แล้วใช้ Google Fonts เป็นทางสำรอง หากต้องการ self-host ให้ผู้ดูแลจัดหาไฟล์ฟอนต์ที่มีสิทธิ์ใช้งานและวางใน public/fonts/ แล้วแก้ @font-face ให้ชี้ไฟล์นั้น (ไม่ได้แนบไฟล์ฟอนต์ในชุดนี้)
+6. คลังสื่อใช้ลิงก์คลิปรายตัวที่พบจากการค้นเว็บ 3 รายการ และแหล่งคู่มือ 5 รายการ ไม่ยืนยันการเล่นเต็มคลิปหรือสิทธิ์ฝัง ยังไม่ครบทุกหมวดตามข้อกำหนดเดิม
+7. ตรวจ syntax ของ app.js, data.js และ ai.mjs ด้วย Node.js แล้ว การเปิด Chromium ถูกนโยบายสภาพแวดล้อมปฏิเสธทั้ง localhost และ file URL จึงยังไม่ผ่านการทดสอบ UI จริง, API จริง และการส่งงานจริงบน Netlify
+8. เอกสารทางการ: https://docs.netlify.com/manage/forms/setup/ ; https://docs.netlify.com/build/functions/environment-variables/ ; https://platform.openai.com/docs/
