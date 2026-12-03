@@ -8,3 +8,5 @@ Digital Buddhist Learning & AI Workshop — v2
 6. คลังสื่อใช้ลิงก์คลิปรายตัวที่พบจากการค้นเว็บ 3 รายการ และแหล่งคู่มือ 5 รายการ ไม่ยืนยันการเล่นเต็มคลิปหรือสิทธิ์ฝัง ยังไม่ครบทุกหมวดตามข้อกำหนดเดิม
 7. ตรวจ syntax ของ app.js, data.js และ ai.mjs ด้วย Node.js แล้ว การเปิด Chromium ถูกนโยบายสภาพแวดล้อมปฏิเสธทั้ง localhost และ file URL จึงยังไม่ผ่านการทดสอบ UI จริง, API จริง และการส่งงานจริงบน Netlify
 8. เอกสารทางการ: https://docs.netlify.com/manage/forms/setup/ ; https://docs.netlify.com/build/functions/environment-variables/ ; https://platform.openai.com/docs/
+
+Version 3.0: เปลี่ยนแหล่งตรวจหลักธรรมเป็นพระไตรปิฎกออนไลน์ และนำเมนูคลังตัวอย่างผลงานออก โดยคงตัวอย่างประกอบบทเรียนไว้
